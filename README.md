@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/DataCompressionPrimitives/DCP-CSharp/actions/workflows/ci.yml/badge.svg)](https://github.com/DataCompressionPrimitives/DCP-CSharp/actions/workflows/ci.yml)
 [![Release](https://github.com/DataCompressionPrimitives/DCP-CSharp/actions/workflows/release.yml/badge.svg)](https://github.com/DataCompressionPrimitives/DCP-CSharp/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://datacompressionprimitives.github.io/DCP-CSharp/license.html)
 
 **DCP-CSharp** is the C# implementation of the Data Compression Primitives project. It provides
 streaming bit I/O, variable-length integer codes, prefix and transform codecs behind a small,
@@ -66,9 +66,7 @@ dotnet run --project examples/Dcp.Examples/Dcp.Examples.csproj -c Release
 On Windows environments that inherit a non-AnyCPU `Platform` variable, pass
 `-p:Platform="Any CPU"` or clear `Platform` first.
 
-See [DEVELOP.md](DEVELOP.md) for architecture, C# conventions, coverage, compatibility rules and
-release steps. [CHANGELOG.md](CHANGELOG.md) records releases, and
-[IMPLEMENTATIONS.md](IMPLEMENTATIONS.md) lists the primitives and codecs currently implemented.
+See the [developing guide](https://datacompressionprimitives.github.io/DCP-CSharp/develop.html) for architecture, C# conventions, coverage, compatibility rules and release steps. The [changelog](https://datacompressionprimitives.github.io/DCP-CSharp/changelog.html) records releases, and the [implementation status](https://datacompressionprimitives.github.io/DCP-CSharp/implementations.html) lists the primitives and codecs currently implemented.
 
 ## What is included in 0.2.0
 
@@ -85,7 +83,7 @@ release steps. [CHANGELOG.md](CHANGELOG.md) records releases, and
 | Signal, succinct & specialized | FFT, DCT, DWT, MDCT, Hadamard; `RankSelectBitVector`, `WaveletTree`, `CompressedQuerySupport`; quadtree, predictors, rolling hash, CDC, time-series and related helpers |
 | Domain families | `Dcp.Graphics`, `Dcp.Video`, `Dcp.Audio`, `Dcp.Radio`, `Dcp.Lossy`, latent entropy models, iterators and numeric/Mix64 utilities |
 | Utilities | `ProgressiveHint`, `DcpConstants`, `DcpVersion`, `TextCodec`, `SeekableChunkCodec`, `SymbolSequenceCodec`, `VarUnsignedInteger` |
-| Examples | Runnable console examples for Huffman, run-length, move-to-front and canonical Huffman |
+| Examples | [Runnable console examples](https://datacompressionprimitives.github.io/DCP-CSharp/examples.html) for Huffman, run-length, move-to-front and canonical Huffman |
 
 ## Use from another project
 
@@ -103,11 +101,13 @@ dotnet add package Dcp
 
 | Resource | Link |
 |---|---|
-| Online documentation and API reference | https://datacompressionprimitives.github.io/DCP-CSharp/ |
-| DocFX API reference | https://datacompressionprimitives.github.io/DCP-CSharp/api/index.html |
-| Developer guide | https://datacompressionprimitives.github.io/DCP-CSharp/develop.html |
-| Implementation status | https://datacompressionprimitives.github.io/DCP-CSharp/implementations.html |
-| Examples | https://datacompressionprimitives.github.io/DCP-CSharp/examples.html |
+| Documentation home | [Online documentation and API reference](https://datacompressionprimitives.github.io/DCP-CSharp/) |
+| API reference | [DocFX API reference](https://datacompressionprimitives.github.io/DCP-CSharp/api/index.html) |
+| Developer guide | [Developing DCP-CSharp](https://datacompressionprimitives.github.io/DCP-CSharp/develop.html) |
+| Implementation status | [Implementation status and primitive catalogue](https://datacompressionprimitives.github.io/DCP-CSharp/implementations.html) |
+| Examples | [Runnable examples](https://datacompressionprimitives.github.io/DCP-CSharp/examples.html) |
+| Changelog | [Release history](https://datacompressionprimitives.github.io/DCP-CSharp/changelog.html) |
+| License | [MIT license](https://datacompressionprimitives.github.io/DCP-CSharp/license.html) |
 
 Build the documentation site locally:
 
@@ -126,4 +126,4 @@ polish.
 
 ## License
 
-MIT; see [LICENSE.md](LICENSE.md).
+MIT; see the [MIT license](https://datacompressionprimitives.github.io/DCP-CSharp/license.html).
