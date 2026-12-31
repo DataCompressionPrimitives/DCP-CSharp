@@ -81,7 +81,10 @@ release steps. [CHANGELOG.md](CHANGELOG.md) records releases, and
 | Containers & symbols | `Array<T>`, `IndexedArray<T>`, `SparseArray<T>`, `Trie<T>`, `StringTrie`, `SymbolTable`, `Symbol`, `SymbolMultiton`, `MapSerDe<K,V>`, `ObjectSerDe` |
 | Transforms | `IBitStreamTransform<T>`, `ChainedBitStreamCodec<T>`, `TransformGraphCodec<T>` |
 | Integrity & transport | `Crc` (CRC-32/FT8), `Sha256`, `SharedDictionaryHint`, `DictionaryCodecSupport`, `DictionaryTransportSupport` |
-| Utilities | `ProgressiveHint`, `DcpConstants`, `DcpVersion`, `TextCodec` |
+| Columnar & analytics | `AlpCodec`, `FrameOfReference`, `ByteStreamSplit`, `FsstCodec`, `RoaringBitmap`, `TokenArithmeticCodec`, `Int64` |
+| Signal, succinct & specialized | FFT, DCT, DWT, MDCT, Hadamard; `RankSelectBitVector`, `WaveletTree`, `CompressedQuerySupport`; quadtree, predictors, rolling hash, CDC, time-series and related helpers |
+| Domain families | `Dcp.Graphics`, `Dcp.Video`, `Dcp.Audio`, `Dcp.Radio`, `Dcp.Lossy`, latent entropy models, iterators and numeric/Mix64 utilities |
+| Utilities | `ProgressiveHint`, `DcpConstants`, `DcpVersion`, `TextCodec`, `SeekableChunkCodec`, `SymbolSequenceCodec`, `VarUnsignedInteger` |
 | Examples | Runnable console examples for Huffman, run-length, move-to-front and canonical Huffman |
 
 ## Use from another project
@@ -117,16 +120,9 @@ dotnet run --project tools/Dcp.Tools/Dcp.Tools.csproj -- docs docs/_site site
 
 ## Roadmap
 
-The remaining DCP surface is being ported in dependency order:
-
-1. Remaining statistical codecs (Tunstall, TANS, PPM, N-gram, ACB, CABAC, DMC, CTW) and
-   specialized signal/video/audio/graphics/lossy/succinct families.
-2. Columnar/analytical and specialized families: ALP, FOR, ByteStreamSplit, FSST, RoaringBitmap,
-   signal/video/audio/graphics/lossy/succinct and remaining utilities.
-3. Specialized families: ALP, frame-of-reference, byte-stream split, FSST, Roaring bitmaps,
-   DCB/DCZ, progressive/seekable transforms, integrity (CRC/SHA-256).
-4. Signal, video, audio, radio, graphics, lossy, succinct, entropy and learned-compression
-   primitives, followed by fixture-backed examples and documentation site.
+The complete Java/JavaScript reference surface is now ported. Next work is hardening: fixture-backed
+cross-language examples, deeper property/fuzz tests, performance benchmarks and final documentation
+polish.
 
 ## License
 

@@ -23,6 +23,5 @@ All notable changes to DCP-CSharp are documented in this file.
 
 ### Known limitations
 
-- This is the first milestone; the remaining Java/JS DCP codec families listed in
-  `IMPLEMENTATIONS.md` are not ported yet.
+- Cross-language fixture-backed examples and broader property/fuzz testing are follow-up hardening work.
 - Public NuGet/GitHub Packages publication is not performed until the first release tag is pushed.

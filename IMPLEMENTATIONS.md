@@ -77,10 +77,13 @@ the DCP reference surface and queued for the next porting phases.
 | Morse, Varicode, Smaz, VariableName | Done | `Dcp.Codecs` |
 | PPM, N-gram, ACB, CABAC, DMC, CTW | Done | `Dcp.Codecs` |
 | Stream delta, DCB/DCZ shared-dictionary framing | Done | `Dcp.Codecs` |
-| ALP, FOR, ByteStreamSplit, FSST, RoaringBitmap | Planned | next phase |
+| ALP, FOR, ByteStreamSplit, FSST, RoaringBitmap | Done | `Dcp.Codecs` |
 | CRC/SHA-256, shared-dictionary transport helpers | Done | `Dcp.Integrity`, `Dcp.Codecs.DictionaryTransportSupport` |
-| Seekable/progressive support | Planned | later phase |
-| Signal, video, audio, radio, graphics, lossy, succinct, entropy and learned codecs | Planned | later phases |
+| Seekable chunk codec | Done | `Dcp.Bits.SeekableChunkCodec` |
+| Latent entropy models and residual codec | Done | `Dcp.Entropy` |
+| Iterators, Mix64 and numeric utilities | Done | `Dcp.Iterator`, `Dcp.Utilities` |
+| Signal, video, audio, radio, graphics, lossy, succinct, entropy and learned codecs | Done | `Dcp.Signal`, `Dcp.Video`, `Dcp.Audio`, `Dcp.Radio`, `Dcp.Graphics`, `Dcp.Lossy`, `Dcp.Succinct`, `Dcp.Entropy` |
+| Specialized primitives | Done | `Dcp.Specialized` |
 
 ## Examples and documentation
 
@@ -89,5 +92,5 @@ the DCP reference surface and queued for the next porting phases.
 | Huffman, RLE, MTF, canonical Huffman, BWT, LZ, LZW and Snappy round-trip tests | Done |
 | Runnable console examples for Huffman, RLE, MTF and canonical Huffman | Done (`examples/Dcp.Examples`) |
 | Fixture-backed examples matching other DCP implementations | Planned |
-| Public API reference / documentation site | Planned |
+| Public API reference / documentation site | Done |
 | Organization website links and quickstart card | Planned |
