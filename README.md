@@ -98,7 +98,7 @@ dotnet add package Dcp
 | Resource | Link |
 |---|---|
 | Online documentation and API reference | https://datacompressionprimitives.github.io/DCP-CSharp/ |
-| DocFX API reference | https://datacompressionprimitives.github.io/DCP-CSharp/api/toc.html |
+| DocFX API reference | https://datacompressionprimitives.github.io/DCP-CSharp/api/index.html |
 | Developer guide | https://datacompressionprimitives.github.io/DCP-CSharp/develop.html |
 | Implementation status | https://datacompressionprimitives.github.io/DCP-CSharp/implementations.html |
 | Examples | https://datacompressionprimitives.github.io/DCP-CSharp/examples.html |

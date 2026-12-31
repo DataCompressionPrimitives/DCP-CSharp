@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace Dcp.Tools
@@ -62,8 +63,10 @@ namespace Dcp.Tools
 
             DeleteRecursively(site);
             Directory.CreateDirectory(site);
-            CopyRecursively(apiSource, Path.Combine(site, "api"));
+            string siteApi = Path.Combine(site, "api");
+            CopyRecursively(apiSource, siteApi);
             CopyRecursively(publicSource, Path.Combine(site, "public"));
+            WriteApiIndex(apiSource, siteApi);
             CopyIfExists(Path.Combine(docfxOutput, "favicon.ico"), Path.Combine(site, "favicon.ico"));
             CopyIfExists(Path.Combine(docfxOutput, "logo.svg"), Path.Combine(site, "logo.svg"));
 
@@ -89,6 +92,102 @@ namespace Dcp.Tools
             File.WriteAllText(Path.Combine(layouts, "default.html"), LayoutHtml(), Utf8NoBom);
             Console.WriteLine("Assembled GitHub Pages site in " + site);
             return 0;
+        }
+
+        private static void WriteApiIndex(string apiSource, string siteApi)
+        {
+            string tocPath = Path.Combine(apiSource, "toc.json");
+            if (!File.Exists(tocPath))
+            {
+                return;
+            }
+
+            using (JsonDocument document = JsonDocument.Parse(File.ReadAllText(tocPath, Utf8NoBom)))
+            {
+                StringBuilder builder = new StringBuilder();
+                builder.Append("<!doctype html>\n<html lang=\"en\">\n<head>\n");
+                builder.Append("  <meta charset=\"utf-8\">\n");
+                builder.Append("  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
+                builder.Append("  <title>API Reference - DCP-CSharp</title>\n");
+                builder.Append("  <style>\n");
+                builder.Append("    body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.55; margin: 0; color: #1f2328; background: #fff; }\n");
+                builder.Append("    header { background: #102a43; color: #fff; padding: 0.75rem 1.25rem; }\n");
+                builder.Append("    header a { color: #fff; margin-right: 1rem; text-decoration: none; }\n");
+                builder.Append("    header a:hover { text-decoration: underline; }\n");
+                builder.Append("    main { max-width: 1040px; margin: 0 auto; padding: 1.25rem; }\n");
+                builder.Append("    h1 { margin-top: 0.25rem; }\n");
+                builder.Append("    section { border: 1px solid #d0d7de; border-radius: 8px; padding: 0.85rem 1rem; margin: 1rem 0; }\n");
+                builder.Append("    h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }\n");
+                builder.Append("    ul.types { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.35rem 1rem; }\n");
+                builder.Append("    ul.types li { padding: 0.15rem 0; }\n");
+                builder.Append("    a { color: #0969da; }\n");
+                builder.Append("    .kind { color: #57606a; font-size: 0.82rem; margin-left: 0.35rem; }\n");
+                builder.Append("    footer { max-width: 1040px; margin: 0 auto; padding: 1rem 1.25rem; color: #57606a; font-size: 0.9rem; }\n");
+                builder.Append("  </style>\n</head>\n<body>\n");
+                builder.Append("  <header>\n");
+                builder.Append("    <a href=\"../index.html\"><strong>DCP-CSharp</strong></a>\n");
+                builder.Append("    <a href=\"../develop.html\">Developing</a>\n");
+                builder.Append("    <a href=\"../implementations.html\">Implementations</a>\n");
+                builder.Append("    <a href=\"../examples.html\">Examples</a>\n");
+                builder.Append("    <a href=\"../changelog.html\">Changelog</a>\n");
+                builder.Append("    <a href=\"index.html\">API Reference</a>\n");
+                builder.Append("    <a href=\"../license.html\">License</a>\n");
+                builder.Append("  </header>\n  <main>\n");
+                builder.Append("    <h1>DCP-CSharp API Reference</h1>\n");
+                builder.Append("    <p>Browse the public namespaces, types and members generated from the C# XML documentation.</p>\n");
+
+                JsonElement root = document.RootElement;
+                JsonElement items;
+                if (root.TryGetProperty("items", out items) && items.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (JsonElement namespaceItem in items.EnumerateArray())
+                    {
+                        string namespaceName = GetString(namespaceItem, "name");
+                        string namespaceHref = GetString(namespaceItem, "href");
+                        builder.Append("    <section>\n      <h2><a href=\"").Append(EscapeAttribute(namespaceHref)).Append("\">")
+                            .Append(EscapeHtml(namespaceName)).Append("</a></h2>\n");
+                        JsonElement typeItems;
+                        if (namespaceItem.TryGetProperty("items", out typeItems) && typeItems.ValueKind == JsonValueKind.Array)
+                        {
+                            builder.Append("      <ul class=\"types\">\n");
+                            foreach (JsonElement typeItem in typeItems.EnumerateArray())
+                            {
+                                string typeName = GetString(typeItem, "name");
+                                string typeHref = GetString(typeItem, "href");
+                                string kind = GetString(typeItem, "type");
+                                builder.Append("        <li><a href=\"").Append(EscapeAttribute(typeHref)).Append("\">")
+                                    .Append(EscapeHtml(typeName)).Append("</a><span class=\"kind\">")
+                                    .Append(EscapeHtml(kind)).Append("</span></li>\n");
+                            }
+
+                            builder.Append("      </ul>\n");
+                        }
+
+                        builder.Append("    </section>\n");
+                    }
+                }
+
+                builder.Append("  </main>\n  <footer>Data Compression Primitives for C# and .NET. MIT licensed.</footer>\n</body>\n</html>\n");
+                File.WriteAllText(Path.Combine(siteApi, "index.html"), builder.ToString(), Utf8NoBom);
+            }
+        }
+
+        private static string GetString(JsonElement element, string propertyName)
+        {
+            JsonElement value;
+            return element.TryGetProperty(propertyName, out value) && value.ValueKind == JsonValueKind.String
+                ? value.GetString()
+                : string.Empty;
+        }
+
+        private static string EscapeHtml(string value)
+        {
+            return value.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;");
+        }
+
+        private static string EscapeAttribute(string value)
+        {
+            return EscapeHtml(value).Replace("\"", "&quot;");
         }
 
         private static string RewriteLinks(string text, string source)
@@ -252,7 +351,7 @@ namespace Dcp.Tools
                 + "    <a href=\"{{ '/implementations.html' | relative_url }}\">Implementations</a>\n"
                 + "    <a href=\"{{ '/examples.html' | relative_url }}\">Examples</a>\n"
                 + "    <a href=\"{{ '/changelog.html' | relative_url }}\">Changelog</a>\n"
-                + "    <a href=\"{{ '/api/toc.html' | relative_url }}\">API Reference</a>\n"
+                + "    <a href=\"{{ '/api/index.html' | relative_url }}\">API Reference</a>\n"
                 + "    <a href=\"{{ '/license.html' | relative_url }}\">License</a>\n"
                 + "  </header>\n"
                 + "  <main>{{ content }}</main>\n"
