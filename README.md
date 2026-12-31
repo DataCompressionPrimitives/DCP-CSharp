@@ -77,7 +77,7 @@ release steps. [CHANGELOG.md](CHANGELOG.md) records releases, and
 | Bit I/O | `Bit`, `BitBuffer`, `BitStreamMetrics`, `IBitInputStream`/`IBitOutputStream`, `ByteArrayBitInputStream`, `ByteArrayBitOutputStream`, `StreamBitInputStream`, `StreamBitOutputStream`, mock streams |
 | Fixed-width integers | `UnsignedInteger` (0-64 bits), `Integer` (sign-magnitude), `BitUtil`, `GolombUtil`, `EntropyUtil`, `ZigZagUtil` |
 | Variable-length integers | `Base128Varint`, `UnaryInteger`, `EliasGammaInteger`, `EliasDeltaInteger`, `EliasOmegaInteger`, `GolombInteger`, `GammaGolombInteger`, `RiceInteger`, `ExponentialGolombInteger`, `FibonacciInteger`, `EvenRodehInteger`, `LevensteinInteger`, `CommaInteger`, `TabooInteger`, `EscapeInteger`, `StartStopInteger`, `AdaptiveRiceInteger`, `BoldiVignaInteger`, `DcpBoolean`; arbitrary precision `BigUnsignedInteger`, `BigInteger`, `BigDecimal`, `Decimal` |
-| Codecs | `RunLengthCodec`, `MoveToFrontCodec`, `DeltaCodec`, `HuffmanCodec`, `CanonicalHuffman`, `CanonicalHuffmanCodec`, `BurrowsWheelerCodec`, `LzCodec`, `Lz77MatchFinder`, `LzwCodec`, `SnappyCodec`, `ShannonFanoCodec`, `BpeCodec`, `ZstandardCodec`, `BrotliCodec`, `AdaptiveHuffmanCodec`, `ArithmeticCodec`, `RangeCodec`, `AnsCodec`, `InterleavedAnsCodec`, `MorseCodec`, `VaricodeCodec`, `SmazCodec`, `VariableNameCodec`, `StreamDeltaEncoder`, `DcbCodec`, `DczCodec`, `PrefixCodecSupport` |
+| Codecs | `RunLengthCodec`, `MoveToFrontCodec`, `DeltaCodec`, `HuffmanCodec`, `CanonicalHuffman`, `CanonicalHuffmanCodec`, `BurrowsWheelerCodec`, `LzCodec`, `Lz77MatchFinder`, `LzwCodec`, `SnappyCodec`, `ShannonFanoCodec`, `BpeCodec`, `ZstandardCodec`, `BrotliCodec`, `AdaptiveHuffmanCodec`, `ArithmeticCodec`, `RangeCodec`, `AnsCodec`, `InterleavedAnsCodec`, `TansCodec`, `TunstallCodec`, `MorseCodec`, `VaricodeCodec`, `SmazCodec`, `VariableNameCodec`, `StreamDeltaEncoder`, `DcbCodec`, `DczCodec`, `PrefixCodecSupport` |
 | Containers & symbols | `Array<T>`, `IndexedArray<T>`, `SparseArray<T>`, `Trie<T>`, `StringTrie`, `SymbolTable`, `Symbol`, `SymbolMultiton`, `MapSerDe<K,V>`, `ObjectSerDe` |
 | Transforms | `IBitStreamTransform<T>`, `ChainedBitStreamCodec<T>`, `TransformGraphCodec<T>` |
 | Integrity & transport | `Crc` (CRC-32/FT8), `Sha256`, `SharedDictionaryHint`, `DictionaryCodecSupport`, `DictionaryTransportSupport` |
@@ -121,7 +121,7 @@ The remaining DCP surface is being ported in dependency order:
 
 1. Remaining statistical codecs (Tunstall, TANS, PPM, N-gram, ACB, CABAC, DMC, CTW) and
    specialized signal/video/audio/graphics/lossy/succinct families.
-2. Transform and statistical codecs: Tunstall, TANS, PPM, N-gram, ACB, CABAC, DMC, CTW.
+2. Context/statistical codecs: PPM, N-gram, ACB, CABAC, DMC, CTW and remaining transport helpers.
 3. Specialized families: ALP, frame-of-reference, byte-stream split, FSST, Roaring bitmaps,
    DCB/DCZ, progressive/seekable transforms, integrity (CRC/SHA-256).
 4. Signal, video, audio, radio, graphics, lossy, succinct, entropy and learned-compression

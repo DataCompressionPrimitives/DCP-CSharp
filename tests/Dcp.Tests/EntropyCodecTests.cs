@@ -123,6 +123,47 @@ namespace Dcp.Tests
         }
 
         [Fact]
+        public void TansCodecRoundTripsBothSpreadModes()
+        {
+            byte[] data = Encoding.UTF8.GetBytes("tabled asymmetric numeral systems tabled asymmetric numeral systems lanes");
+            foreach (TansSpreadMode mode in new TansSpreadMode[] { TansSpreadMode.Fast, TansSpreadMode.Contiguous })
+            {
+                TansCodec codec = new TansCodec(mode);
+                Assert.Equal(mode, codec.SpreadMode);
+                Assert.True(codec.IsBufferingCodec);
+                byte[] encoded = codec.Encode(data);
+                Assert.Equal(data, codec.Decode(encoded, data.Length));
+                Assert.Empty(codec.Encode(new byte[0]));
+                Assert.Empty(codec.Decode(new byte[0], 0L));
+            }
+
+            TansCodec fast = new TansCodec();
+            Assert.Throws<ArgumentException>(delegate { fast.EncodeTo(new ByteArrayBitOutputStream(), new ByteArrayBitInputStream(data), null); });
+            Assert.Throws<ArgumentException>(delegate { fast.Decode(fast.Encode(data), null); });
+            Assert.Throws<ArgumentNullException>(delegate { fast.Encode(null); });
+            Assert.Throws<ArgumentNullException>(delegate { fast.Decode(null, 1L); });
+            Assert.Throws<InvalidDataException>(delegate { fast.Decode(new byte[] { 0, 0 }, 1L); });
+        }
+
+        [Fact]
+        public void TunstallCodecRoundTripsAndValidatesWidth()
+        {
+            TunstallCodec codec = new TunstallCodec(8);
+            Assert.True(codec.IsBufferingCodec);
+            byte[] data = Encoding.UTF8.GetBytes("tunstall tunstall tunstall phrases phrases phrases");
+            byte[] encoded = codec.Encode(data);
+            Assert.Equal(data, codec.Decode(encoded, data.Length));
+            Assert.Empty(codec.Encode(new byte[0]));
+            Assert.Empty(codec.Decode(new byte[0], 0L));
+            Assert.Throws<ArgumentOutOfRangeException>(delegate { new TunstallCodec(0); });
+            Assert.Throws<ArgumentOutOfRangeException>(delegate { new TunstallCodec(17); });
+            Assert.Throws<ArgumentException>(delegate { codec.EncodeTo(new ByteArrayBitOutputStream(), new ByteArrayBitInputStream(data), null); });
+            Assert.Throws<ArgumentException>(delegate { codec.Decode(encoded, null); });
+            Assert.Throws<ArgumentNullException>(delegate { codec.Encode(null); });
+            Assert.Throws<ArgumentNullException>(delegate { codec.Decode(null, 1L); });
+        }
+
+        [Fact]
         public void AdaptiveHuffmanCodecRoundTripsShortData()
         {
             AdaptiveHuffmanCodec codec = new AdaptiveHuffmanCodec();

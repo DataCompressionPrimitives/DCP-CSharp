@@ -71,7 +71,9 @@ the DCP reference surface and queued for the next porting phases.
 | Arithmetic | Done | `Dcp.Codecs.ArithmeticCodec` |
 | Range | Done | `Dcp.Codecs.RangeCodec` |
 | ANS / interleaved ANS | Done | `Dcp.Codecs.AnsCodec`, `InterleavedAnsCodec` |
-| Tunstall, TANS, PPM, N-gram, ACB, CABAC, DMC, CTW | Planned | next codec phase |
+| TANS | Done | `Dcp.Codecs.TansCodec` |
+| Tunstall | Done | `Dcp.Codecs.TunstallCodec` |
+| PPM, N-gram, ACB, CABAC, DMC, CTW | Planned | next codec phase |
 | Morse, Varicode, Smaz, VariableName | Done | `Dcp.Codecs` |
 | PPM, N-gram, ACB, CABAC, DMC, CTW | Planned | next codec phase |
 | Stream delta, DCB/DCZ shared-dictionary framing | Done | `Dcp.Codecs` |
