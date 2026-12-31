@@ -38,6 +38,17 @@ the DCP reference surface and queued for the next porting phases.
 | BoldiVignaInteger | Done | `Dcp.Primitives.BoldiVignaInteger` |
 | BigUnsignedInteger / BigInteger / BigDecimal / Decimal | Planned | next primitive phase |
 
+## Arrays, symbols, objects and transforms
+
+| Feature | Status | Type |
+|---|---|---|
+| Array, IndexedArray, SparseArray | Done | `Dcp.Arrays` |
+| Trie<T>, StringTrie, SymbolTable, Symbol, SymbolMultiton | Done | `Dcp.Symbols` |
+| MapSerDe | Done | `Dcp.Objects.MapSerDe` |
+| TextCodec | Done | `Dcp.Objects.TextCodec` |
+| BitStreamTransform, ChainedBitStreamCodec, TransformGraphCodec | Done | `Dcp.Transform` |
+| ObjectSerDe | Planned | next object phase |
+
 ## Codecs
 
 | Codec | Status | Type |

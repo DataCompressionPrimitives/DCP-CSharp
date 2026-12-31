@@ -78,7 +78,9 @@ release steps. [CHANGELOG.md](CHANGELOG.md) records releases, and
 | Fixed-width integers | `UnsignedInteger` (0-64 bits), `Integer` (sign-magnitude), `BitUtil`, `GolombUtil`, `EntropyUtil`, `ZigZagUtil` |
 | Variable-length integers | `Base128Varint`, `UnaryInteger`, `EliasGammaInteger`, `EliasDeltaInteger`, `EliasOmegaInteger`, `GolombInteger`, `GammaGolombInteger`, `RiceInteger`, `ExponentialGolombInteger`, `FibonacciInteger`, `EvenRodehInteger`, `LevensteinInteger`, `CommaInteger`, `TabooInteger`, `EscapeInteger`, `StartStopInteger`, `AdaptiveRiceInteger`, `BoldiVignaInteger`, `DcpBoolean` |
 | Codecs | `RunLengthCodec`, `MoveToFrontCodec`, `DeltaCodec`, `HuffmanCodec`, `CanonicalHuffman`, `CanonicalHuffmanCodec`, `BurrowsWheelerCodec`, `LzCodec`, `Lz77MatchFinder`, `LzwCodec`, `SnappyCodec`, `ShannonFanoCodec`, `BpeCodec`, `ZstandardCodec`, `BrotliCodec`, `AdaptiveHuffmanCodec`, `ArithmeticCodec`, `RangeCodec`, `AnsCodec`, `InterleavedAnsCodec`, `PrefixCodecSupport` |
-| Utilities | `ProgressiveHint`, `DcpConstants`, `DcpVersion` |
+| Containers & symbols | `Array<T>`, `IndexedArray<T>`, `SparseArray<T>`, `Trie<T>`, `StringTrie`, `SymbolTable`, `Symbol`, `SymbolMultiton`, `MapSerDe<K,V>` |
+| Transforms | `IBitStreamTransform<T>`, `ChainedBitStreamCodec<T>`, `TransformGraphCodec<T>` |
+| Utilities | `ProgressiveHint`, `DcpConstants`, `DcpVersion`, `TextCodec` |
 | Examples | Runnable console examples for Huffman, run-length, move-to-front and canonical Huffman |
 
 ## Use from another project
@@ -116,8 +118,8 @@ dotnet run --project tools/Dcp.Tools/Dcp.Tools.csproj -- docs docs/_site site
 
 The remaining DCP surface is being ported in dependency order:
 
-1. Container/array/symbol primitives: arrays, symbol tables, tries, symbol codecs (Morse,
-   Varicode, Smaz, VariableName), map/object serialization.
+1. Symbol codecs (Morse, Varicode, Smaz, VariableName), object serialization, big integer/decimal
+   primitives.
 2. Transform and statistical codecs: Tunstall, TANS, PPM, N-gram, ACB, CABAC, DMC, CTW.
 3. Specialized families: ALP, frame-of-reference, byte-stream split, FSST, Roaring bitmaps,
    DCB/DCZ, progressive/seekable transforms, integrity (CRC/SHA-256).
