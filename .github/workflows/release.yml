@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build and test
+        run: |
+          dotnet build DCP.sln -c Release
+          dotnet test tests/Dcp.Tests/Dcp.Tests.csproj -c Release --no-build
+          dotnet run --project examples/Dcp.Examples/Dcp.Examples.csproj -c Release --no-build
+      - name: Pack
+        run: dotnet pack src/Dcp/Dcp.csproj -c Release --no-build -o artifacts/packages
+      - name: Publish to GitHub Packages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          dotnet nuget push artifacts/packages/*.nupkg --source "https://nuget.pkg.github.com/DataCompressionPrimitives/index.json" --api-key "$GITHUB_TOKEN" --skip-duplicate
+      - name: Checksums
+        run: |
+          cd artifacts/packages
+          sha256sum * > checksums.txt
+          cat checksums.txt
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/packages/*.nupkg
+            artifacts/packages/*.snupkg
+            artifacts/packages/checksums.txt
+          generate_release_notes: true

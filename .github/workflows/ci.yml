@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: ${{ matrix.os }} / .NET ${{ matrix.dotnet }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        dotnet: ["8.0.x", "9.0.x"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+      - name: Restore
+        run: dotnet restore DCP.sln
+      - name: Build
+        run: dotnet build DCP.sln -c Release --no-restore
+      - name: Test
+        run: dotnet test tests/Dcp.Tests/Dcp.Tests.csproj -c Release --no-build --logger "console;verbosity=normal"
+      - name: Run examples
+        run: dotnet run --project examples/Dcp.Examples/Dcp.Examples.csproj -c Release --no-build
+      - name: Pack
+        if: matrix.os == 'ubuntu-latest' && matrix.dotnet == '8.0.x'
+        run: dotnet pack src/Dcp/Dcp.csproj -c Release --no-build -o artifacts/packages
+
+  coverage:
+    name: Coverage gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Test with coverage
+        run: dotnet test tests/Dcp.Tests/Dcp.Tests.csproj -c Release --collect:"XPlat Code Coverage" --results-directory TestResults
+      - name: Check coverage floor
+        run: python3 scripts/check_coverage.py TestResults --line 85 --branch 78
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: TestResults/**/coverage.cobertura.xml

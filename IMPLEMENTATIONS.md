@@ -1,0 +1,65 @@
+# DCP-CSharp Implementation Status
+
+Status legend: **Done** means implemented and tested in this repository; **Planned** means part of
+the DCP reference surface and queued for the next porting phases.
+
+## Bit I/O and core
+
+| Feature | Status | Type |
+|---|---|---|
+| Bit, BitBuffer, BitStreamMetrics | Done | `Dcp.Bits` |
+| IBitInputStream, IBitOutputStream | Done | `Dcp.IO` |
+| ByteArrayBitInputStream/OutputStream | Done | `Dcp.IO` |
+| StreamBitInputStream/OutputStream | Done | `Dcp.IO` |
+| MockBitInputStream/OutputStream | Done | `Dcp.IO` |
+| ProgressiveHint | Done | `Dcp` |
+| IBitStreamCodec, IByteCodec, buffering marker | Done | `Dcp.Bits` |
+
+## Integer primitives
+
+| Primitive | Status | Type |
+|---|---|---|
+| UnsignedInteger (0-64 bits) | Done | `Dcp.Primitives.UnsignedInteger` |
+| Integer (sign-magnitude) | Done | `Dcp.Primitives.Integer` |
+| DcpBoolean | Done | `Dcp.Primitives.DcpBoolean` |
+| Base128Varint (unsigned/signed) | Done | `Dcp.Primitives.Base128Varint` |
+| UnaryInteger | Done | `Dcp.Primitives.UnaryInteger` |
+| EliasGammaInteger / EliasDeltaInteger / EliasOmegaInteger | Done | `Dcp.Primitives` |
+| GolombInteger / GammaGolombInteger | Done | `Dcp.Primitives` |
+| RiceInteger / AdaptiveRiceInteger | Done | `Dcp.Primitives` |
+| ExponentialGolombInteger | Done | `Dcp.Primitives.ExponentialGolombInteger` |
+| FibonacciInteger | Done | `Dcp.Primitives.FibonacciInteger` |
+| EvenRodehInteger | Done | `Dcp.Primitives.EvenRodehInteger` |
+| LevensteinInteger | Done | `Dcp.Primitives.LevensteinInteger` |
+| CommaInteger | Done | `Dcp.Primitives.CommaInteger` |
+| TabooInteger | Done | `Dcp.Primitives.TabooInteger` |
+| EscapeInteger | Done | `Dcp.Primitives.EscapeInteger` |
+| StartStopInteger | Done | `Dcp.Primitives.StartStopInteger` |
+| BoldiVignaInteger | Done | `Dcp.Primitives.BoldiVignaInteger` |
+| BigUnsignedInteger / BigInteger / BigDecimal / Decimal | Planned | next primitive phase |
+
+## Codecs
+
+| Codec | Status | Type |
+|---|---|---|
+| Run-length | Done | `Dcp.Codecs.RunLengthCodec` |
+| Move-to-front | Done | `Dcp.Codecs.MoveToFrontCodec` |
+| Delta | Done | `Dcp.Codecs.DeltaCodec` |
+| Huffman | Done | `Dcp.Codecs.HuffmanCodec` |
+| Canonical Huffman | Done | `Dcp.Codecs.CanonicalHuffman`, `CanonicalHuffmanCodec` |
+| Prefix tree support | Done | `Dcp.Codecs.PrefixCodecSupport` |
+| BWT, LZ77, LZW, Snappy, Zstandard, Brotli, BPE | Planned | next codec phase |
+| Shannon-Fano, Tunstall, Arithmetic, Range, ANS/TANS | Planned | next codec phase |
+| PPM, N-gram, ACB, CABAC, DMC, CTW, Morse, Varicode, Smaz, VariableName | Planned | next codec phase |
+| ALP, FOR, ByteStreamSplit, FSST, RoaringBitmap, DCB/DCZ | Planned | later phase |
+| CRC/SHA-256, transforms, seekable/progressive support | Planned | later phase |
+| Signal, video, audio, radio, graphics, lossy, succinct, entropy and learned codecs | Planned | later phases |
+
+## Examples and documentation
+
+| Item | Status |
+|---|---|
+| Huffman, RLE, MTF and canonical Huffman examples | Done (`examples/Dcp.Examples`) |
+| Fixture-backed examples matching other DCP implementations | Planned |
+| Public API reference / documentation site | Planned |
+| Organization website links and quickstart card | Planned |

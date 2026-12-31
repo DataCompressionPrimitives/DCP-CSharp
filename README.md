@@ -1,0 +1,98 @@
+# Data Compression Primitives (DCP) for C# and .NET
+
+[![CI](https://github.com/DataCompressionPrimitives/DCP-CSharp/actions/workflows/ci.yml/badge.svg)](https://github.com/DataCompressionPrimitives/DCP-CSharp/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+
+**DCP-CSharp** is the C# implementation of the Data Compression Primitives project. It provides
+streaming bit I/O, variable-length integer codes, prefix and transform codecs behind a small,
+consistent bit-stream API. It is designed for modern C# code quality while staying usable from
+both .NET Core/.NET 5+ and .NET Framework desktop applications.
+
+## Compatibility
+
+| Item | Choice |
+|---|---|
+| Target frameworks | `netstandard2.0` and `net8.0` (multi-targeted) |
+| Runtime compatibility | .NET Framework 4.6.1+, .NET Core 2.0+, .NET 5-9, Mono, Unity, Xamarin, modern .NET |
+| Language version | C# 7.3, so the source builds with older compilers as well as current SDKs |
+| Runtime dependencies | None; BCL only |
+| Package ID | `Dcp` |
+
+The `netstandard2.0` target is the compatibility contract for desktop .NET and older toolchains.
+The `net8.0` target provides the same API with a modern runtime target. Code avoids `Span<T>`,
+`System.Memory`, nullable-reference annotations, `System.Text.Json` and other packages that would
+raise the minimum dependency or compiler version.
+
+## Quick start
+
+```csharp
+using System.Text;
+using Dcp.Codecs;
+
+byte[] input = Encoding.UTF8.GetBytes("compression primitives");
+HuffmanCodec codec = new HuffmanCodec();
+
+byte[] compressed = codec.Encode(input);
+byte[] restored = codec.Decode(compressed, input.Length);
+```
+
+For explicit stream control use the streaming contract:
+
+```csharp
+using Dcp.Bits;
+using Dcp.Codecs;
+using Dcp.IO;
+
+IBitStreamCodec<long?> codec = new HuffmanCodec();
+ByteArrayBitOutputStream output = new ByteArrayBitOutputStream();
+codec.EncodeTo(output, new ByteArrayBitInputStream(input), input.Length);
+byte[] compressed = output.ToByteArray();
+```
+
+All codecs accept `IBitInputStream` and `IBitOutputStream`; in-memory byte-array streams,
+`Stream` adapters and mock streams implement the same contracts. Hints are `long?` for byte
+codecs; the value is the number of input bytes to encode and the number of bytes to produce on
+decode.
+
+## Build and test
+
+```bash
+dotnet build DCP.sln -c Release
+dotnet test tests/Dcp.Tests/Dcp.Tests.csproj -c Release
+dotnet run --project examples/Dcp.Examples/Dcp.Examples.csproj -c Release
+```
+
+On Windows environments that inherit a non-AnyCPU `Platform` variable, pass
+`-p:Platform="Any CPU"` or clear `Platform` first.
+
+See [DEVELOP.md](DEVELOP.md) for architecture, C# conventions, coverage, compatibility rules and
+release steps. [CHANGELOG.md](CHANGELOG.md) records releases, and
+[IMPLEMENTATIONS.md](IMPLEMENTATIONS.md) lists the primitives and codecs currently implemented.
+
+## What is included in 0.1.0
+
+| Area | Included |
+|---|---|
+| Bit I/O | `Bit`, `BitBuffer`, `BitStreamMetrics`, `IBitInputStream`/`IBitOutputStream`, `ByteArrayBitInputStream`, `ByteArrayBitOutputStream`, `StreamBitInputStream`, `StreamBitOutputStream`, mock streams |
+| Fixed-width integers | `UnsignedInteger` (0-64 bits), `Integer` (sign-magnitude), `BitUtil`, `GolombUtil`, `EntropyUtil`, `ZigZagUtil` |
+| Variable-length integers | `Base128Varint`, `UnaryInteger`, `EliasGammaInteger`, `EliasDeltaInteger`, `EliasOmegaInteger`, `GolombInteger`, `GammaGolombInteger`, `RiceInteger`, `ExponentialGolombInteger`, `FibonacciInteger`, `EvenRodehInteger`, `LevensteinInteger`, `CommaInteger`, `TabooInteger`, `EscapeInteger`, `StartStopInteger`, `AdaptiveRiceInteger`, `BoldiVignaInteger`, `DcpBoolean` |
+| Codecs | `RunLengthCodec`, `MoveToFrontCodec`, `DeltaCodec`, `HuffmanCodec`, `CanonicalHuffman`, `CanonicalHuffmanCodec`, `PrefixCodecSupport` |
+| Utilities | `ProgressiveHint`, `DcpConstants`, `DcpVersion` |
+| Examples | Runnable console examples for Huffman, run-length, move-to-front and canonical Huffman |
+
+## Roadmap
+
+The remaining DCP surface is being ported in dependency order:
+
+1. Container/array/symbol primitives: arrays, symbol tables, tries, symbol codecs (Morse,
+   Varicode, Smaz, VariableName), map/object serialization.
+2. Transform and statistical codecs: BWT, LZ77/LZW, Snappy, Zstandard subset, Brotli, BPE,
+   Shannon-Fano, Tunstall, arithmetic, range, ANS/TANS, PPM, N-gram, ACB, CABAC, DMC, CTW.
+3. Specialized families: ALP, frame-of-reference, byte-stream split, FSST, Roaring bitmaps,
+   DCB/DCZ, progressive/seekable transforms, integrity (CRC/SHA-256).
+4. Signal, video, audio, radio, graphics, lossy, succinct, entropy and learned-compression
+   primitives, followed by fixture-backed examples and documentation site.
+
+## License
+
+MIT; see [LICENSE.md](LICENSE.md).

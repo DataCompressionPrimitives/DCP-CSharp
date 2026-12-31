@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>7.3</LangVersion>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <Authors>Karthik Kumar Viswanathan</Authors>
+    <Company>Karthik Kumar Viswanathan</Company>
+    <Product>DCP</Product>
+    <Copyright>Copyright 2019-Present Karthik Kumar Viswanathan</Copyright>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/DataCompressionPrimitives/DCP-CSharp</RepositoryUrl>
+  </PropertyGroup>
+</Project>
