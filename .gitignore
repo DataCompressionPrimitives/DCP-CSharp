@@ -8,3 +8,6 @@ coverage/
 .vs/
 .idea/
 .DS_Store
+site/
+docs/_site/
+docs/api/

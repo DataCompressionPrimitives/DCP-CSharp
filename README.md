@@ -1,6 +1,7 @@
 # Data Compression Primitives (DCP) for C# and .NET
 
 [![CI](https://github.com/DataCompressionPrimitives/DCP-CSharp/actions/workflows/ci.yml/badge.svg)](https://github.com/DataCompressionPrimitives/DCP-CSharp/actions/workflows/ci.yml)
+[![Release](https://github.com/DataCompressionPrimitives/DCP-CSharp/actions/workflows/release.yml/badge.svg)](https://github.com/DataCompressionPrimitives/DCP-CSharp/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 
 **DCP-CSharp** is the C# implementation of the Data Compression Primitives project. It provides
@@ -79,6 +80,37 @@ release steps. [CHANGELOG.md](CHANGELOG.md) records releases, and
 | Codecs | `RunLengthCodec`, `MoveToFrontCodec`, `DeltaCodec`, `HuffmanCodec`, `CanonicalHuffman`, `CanonicalHuffmanCodec`, `BurrowsWheelerCodec`, `LzCodec`, `Lz77MatchFinder`, `LzwCodec`, `SnappyCodec`, `PrefixCodecSupport` |
 | Utilities | `ProgressiveHint`, `DcpConstants`, `DcpVersion` |
 | Examples | Runnable console examples for Huffman, run-length, move-to-front and canonical Huffman |
+
+## Use from another project
+
+Releases are published to GitHub Packages (`Dcp`) and attached to GitHub Releases as
+`Dcp-<version>.nupkg` plus checksums. Configure a NuGet source for GitHub Packages with a token that
+has `read:packages`:
+
+```bash
+dotnet nuget add source "https://nuget.pkg.github.com/DataCompressionPrimitives/index.json" \
+  --name github --username <github-user> --password <token> --store-password-in-clear-text
+dotnet add package Dcp
+```
+
+## Documentation
+
+| Resource | Link |
+|---|---|
+| Online documentation and API reference | https://datacompressionprimitives.github.io/DCP-CSharp/ |
+| DocFX API reference | https://datacompressionprimitives.github.io/DCP-CSharp/api/toc.html |
+| Developer guide | https://datacompressionprimitives.github.io/DCP-CSharp/develop.html |
+| Implementation status | https://datacompressionprimitives.github.io/DCP-CSharp/implementations.html |
+| Examples | https://datacompressionprimitives.github.io/DCP-CSharp/examples.html |
+
+Build the documentation site locally:
+
+```bash
+dotnet tool restore
+dotnet build src/Dcp/Dcp.csproj -c Release
+dotnet docfx docs/docfx.json
+dotnet run --project tools/Dcp.Tools/Dcp.Tools.csproj -- docs docs/_site site
+```
 
 ## Roadmap
 

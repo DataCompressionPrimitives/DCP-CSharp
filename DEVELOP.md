@@ -88,8 +88,9 @@ The repository uses these checks in local development and CI:
 | Formatting | `dotnet format DCP.sln --verify-no-changes --no-restore` |
 | Unit tests | `dotnet test tests/Dcp.Tests/Dcp.Tests.csproj -c Release` |
 | Coverage collection | `coverlet.collector` via `--collect:"XPlat Code Coverage"` |
-| Coverage gate | `python3 scripts/check_coverage.py TestResults --line 87 --branch 79` |
+| Coverage gate | `dotnet run --project tools/Dcp.Tools -- coverage TestResults --line 87 --branch 79` |
 | Packaging | `dotnet pack src/Dcp/Dcp.csproj -c Release` |
+| Documentation | `dotnet tool restore; dotnet docfx docs/docfx.json; dotnet run --project tools/Dcp.Tools -- docs docs/_site site` |
 
 Run the full local gate from a clean checkout:
 
@@ -100,7 +101,7 @@ dotnet build DCP.sln -c Release --no-restore
 dotnet test tests/Dcp.Tests/Dcp.Tests.csproj -c Release --no-build
 dotnet run --project examples/Dcp.Examples/Dcp.Examples.csproj -c Release --no-build
 dotnet test tests/Dcp.Tests/Dcp.Tests.csproj -c Release --collect:"XPlat Code Coverage" --results-directory TestResults
-python3 scripts/check_coverage.py TestResults --line 87 --branch 79
+dotnet run --project tools/Dcp.Tools -- coverage TestResults --line 87 --branch 79
 dotnet pack src/Dcp/Dcp.csproj -c Release --no-build -o artifacts/packages
 ```
 
