@@ -70,7 +70,7 @@ See [DEVELOP.md](DEVELOP.md) for architecture, C# conventions, coverage, compati
 release steps. [CHANGELOG.md](CHANGELOG.md) records releases, and
 [IMPLEMENTATIONS.md](IMPLEMENTATIONS.md) lists the primitives and codecs currently implemented.
 
-## What is included in 0.1.0
+## What is included in 0.2.0
 
 | Area | Included |
 |---|---|

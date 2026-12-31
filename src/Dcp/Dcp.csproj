@@ -4,7 +4,7 @@
     <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
     <RootNamespace>Dcp</RootNamespace>
     <AssemblyName>Dcp</AssemblyName>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <PackageId>Dcp</PackageId>
     <Description>Data Compression Primitives (DCP) for C# and .NET: streaming bit I/O, variable-length integers, and compression codecs.</Description>
     <PackageTags>compression;codec;huffman;arithmetic-coding;bitstream;dotnet;csharp</PackageTags>

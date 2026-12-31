@@ -2,6 +2,17 @@
 
 All notable changes to DCP-CSharp are documented in this file.
 
+## [0.2.0] - 2026-12-31
+
+### Added
+
+- Complete remaining DCP surface: columnar codecs (ALP, frame-of-reference, byte-stream split,
+  FSST, Roaring bitmap, token arithmetic, Int64), signal transforms, succinct structures,
+  specialized primitives, graphics/video/audio/radio families, lossy family, latent entropy
+  models, iterators, numeric/Mix64 utilities, seekable chunk codec and symbol sequence codec.
+- N-gram, ACB, CABAC, DMC, PPM, CTW, tANS, Tunstall, arithmetic, range and ANS codecs.
+- Full tests for the added families.
+
 ## [0.1.0] - 2026-12-31
 
 ### Added
