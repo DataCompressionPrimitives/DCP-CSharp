@@ -74,8 +74,10 @@ the DCP reference surface and queued for the next porting phases.
 | Tunstall, TANS, PPM, N-gram, ACB, CABAC, DMC, CTW | Planned | next codec phase |
 | Morse, Varicode, Smaz, VariableName | Done | `Dcp.Codecs` |
 | PPM, N-gram, ACB, CABAC, DMC, CTW | Planned | next codec phase |
-| ALP, FOR, ByteStreamSplit, FSST, RoaringBitmap, DCB/DCZ | Planned | later phase |
-| CRC/SHA-256, transforms, seekable/progressive support | Planned | later phase |
+| Stream delta, DCB/DCZ shared-dictionary framing | Done | `Dcp.Codecs` |
+| ALP, FOR, ByteStreamSplit, FSST, RoaringBitmap | Planned | later phase |
+| CRC/SHA-256, shared-dictionary transport helpers | Done | `Dcp.Integrity`, `Dcp.Codecs.DictionaryTransportSupport` |
+| Seekable/progressive support | Planned | later phase |
 | Signal, video, audio, radio, graphics, lossy, succinct, entropy and learned codecs | Planned | later phases |
 
 ## Examples and documentation

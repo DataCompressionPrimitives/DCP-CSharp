@@ -18,6 +18,7 @@ All notable changes to DCP-CSharp are documented in this file.
 - Bit/entropy/Golomb/ZigZag helpers, `ProgressiveHint`, constants and version metadata.
 - Array, sparse/indexed array, trie, symbol table, map SerDe and transform-chain primitives.
 - Big integer/decimal/Decimal primitives, ObjectSerDe and Morse/Varicode/Smaz/VariableName codecs.
+- CRC-32/FT8, SHA-256, stream delta and RFC 9842 DCB/DCZ shared-dictionary framing helpers.
 - xUnit tests with coverage reporting, runnable examples, CI and release workflows.
 
 ### Known limitations
