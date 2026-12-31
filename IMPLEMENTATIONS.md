@@ -73,11 +73,11 @@ the DCP reference surface and queued for the next porting phases.
 | ANS / interleaved ANS | Done | `Dcp.Codecs.AnsCodec`, `InterleavedAnsCodec` |
 | TANS | Done | `Dcp.Codecs.TansCodec` |
 | Tunstall | Done | `Dcp.Codecs.TunstallCodec` |
-| PPM, N-gram, ACB, CABAC, DMC, CTW | Planned | next codec phase |
+| PPM, N-gram, ACB, CABAC, DMC, CTW | Done | `Dcp.Codecs` |
 | Morse, Varicode, Smaz, VariableName | Done | `Dcp.Codecs` |
-| PPM, N-gram, ACB, CABAC, DMC, CTW | Planned | next codec phase |
+| PPM, N-gram, ACB, CABAC, DMC, CTW | Done | `Dcp.Codecs` |
 | Stream delta, DCB/DCZ shared-dictionary framing | Done | `Dcp.Codecs` |
-| ALP, FOR, ByteStreamSplit, FSST, RoaringBitmap | Planned | later phase |
+| ALP, FOR, ByteStreamSplit, FSST, RoaringBitmap | Planned | next phase |
 | CRC/SHA-256, shared-dictionary transport helpers | Done | `Dcp.Integrity`, `Dcp.Codecs.DictionaryTransportSupport` |
 | Seekable/progressive support | Planned | later phase |
 | Signal, video, audio, radio, graphics, lossy, succinct, entropy and learned codecs | Planned | later phases |

@@ -164,6 +164,54 @@ namespace Dcp.Tests
         }
 
         [Fact]
+        public void ContextCodecsRoundTrip()
+        {
+            byte[] data = Encoding.UTF8.GetBytes("context adaptive coding context adaptive coding context adaptive coding");
+            NgramCodec ngram = new NgramCodec(3);
+            Assert.Equal(3, ngram.Order);
+            Assert.Equal(data, ngram.Decode(ngram.Encode(data), data.Length));
+            Assert.Empty(ngram.Decode(ngram.Encode(new byte[0]), 0L));
+            Assert.Throws<ArgumentOutOfRangeException>(delegate { new NgramCodec(0); });
+            Assert.Throws<ArgumentOutOfRangeException>(delegate { new NgramCodec(7); });
+            Assert.Throws<ArgumentException>(delegate { ngram.EncodeTo(new ByteArrayBitOutputStream(), new ByteArrayBitInputStream(data), null); });
+            Assert.Throws<ArgumentNullException>(delegate { ngram.Encode(null); });
+
+            AcbCodec acb = new AcbCodec();
+            Assert.Equal(data, acb.Decode(acb.Encode(data), data.Length));
+            Assert.Empty(acb.Encode(new byte[0]));
+            Assert.Empty(acb.Decode(new byte[0], 0L));
+            Assert.Throws<ArgumentException>(delegate { acb.Decode(acb.Encode(data), null); });
+            Assert.Throws<ArgumentNullException>(delegate { acb.Encode(null); });
+
+            CabacCodec cabac = new CabacCodec();
+            Assert.Equal(data, cabac.Decode(cabac.Encode(data), data.Length));
+            Assert.Empty(cabac.Encode(new byte[0]));
+            Assert.Throws<ArgumentException>(delegate { cabac.EncodeTo(new ByteArrayBitOutputStream(), new ByteArrayBitInputStream(data), null); });
+            Assert.Throws<ArgumentNullException>(delegate { cabac.Decode(null, 1L); });
+
+            DmcCodec dmc = new DmcCodec();
+            Assert.Equal(data, dmc.Decode(dmc.Encode(data), data.Length));
+            Assert.Empty(dmc.Encode(new byte[0]));
+            Assert.Throws<ArgumentException>(delegate { dmc.Decode(dmc.Encode(data), null); });
+            Assert.Throws<ArgumentNullException>(delegate { dmc.Encode(null); });
+
+            PpmCodec ppm = new PpmCodec();
+            Assert.Equal(data, ppm.Decode(ppm.Encode(data), data.Length));
+            Assert.Empty(ppm.Decode(ppm.Encode(new byte[0]), 0L));
+            Assert.Throws<ArgumentException>(delegate { ppm.EncodeTo(new ByteArrayBitOutputStream(), new ByteArrayBitInputStream(data), null); });
+            Assert.Throws<ArgumentNullException>(delegate { ppm.Decode(null, 1L); });
+
+            CtwCodec ctw = new CtwCodec(6);
+            Assert.Equal(6, ctw.Depth);
+            Assert.Equal(data, ctw.Decode(ctw.Encode(data), data.Length));
+            Assert.Empty(ctw.Encode(new byte[0]));
+            Assert.Throws<ArgumentOutOfRangeException>(delegate { new CtwCodec(0); });
+            Assert.Throws<ArgumentOutOfRangeException>(delegate { new CtwCodec(13); });
+            Assert.Throws<ArgumentException>(delegate { ctw.Decode(ctw.Encode(data), null); });
+            Assert.Throws<ArgumentNullException>(delegate { ctw.Encode(null); });
+        }
+
+        [Fact]
         public void AdaptiveHuffmanCodecRoundTripsShortData()
         {
             AdaptiveHuffmanCodec codec = new AdaptiveHuffmanCodec();
