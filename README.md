@@ -77,7 +77,7 @@ release steps. [CHANGELOG.md](CHANGELOG.md) records releases, and
 | Bit I/O | `Bit`, `BitBuffer`, `BitStreamMetrics`, `IBitInputStream`/`IBitOutputStream`, `ByteArrayBitInputStream`, `ByteArrayBitOutputStream`, `StreamBitInputStream`, `StreamBitOutputStream`, mock streams |
 | Fixed-width integers | `UnsignedInteger` (0-64 bits), `Integer` (sign-magnitude), `BitUtil`, `GolombUtil`, `EntropyUtil`, `ZigZagUtil` |
 | Variable-length integers | `Base128Varint`, `UnaryInteger`, `EliasGammaInteger`, `EliasDeltaInteger`, `EliasOmegaInteger`, `GolombInteger`, `GammaGolombInteger`, `RiceInteger`, `ExponentialGolombInteger`, `FibonacciInteger`, `EvenRodehInteger`, `LevensteinInteger`, `CommaInteger`, `TabooInteger`, `EscapeInteger`, `StartStopInteger`, `AdaptiveRiceInteger`, `BoldiVignaInteger`, `DcpBoolean` |
-| Codecs | `RunLengthCodec`, `MoveToFrontCodec`, `DeltaCodec`, `HuffmanCodec`, `CanonicalHuffman`, `CanonicalHuffmanCodec`, `BurrowsWheelerCodec`, `LzCodec`, `Lz77MatchFinder`, `LzwCodec`, `SnappyCodec`, `ShannonFanoCodec`, `BpeCodec`, `ZstandardCodec`, `BrotliCodec`, `PrefixCodecSupport` |
+| Codecs | `RunLengthCodec`, `MoveToFrontCodec`, `DeltaCodec`, `HuffmanCodec`, `CanonicalHuffman`, `CanonicalHuffmanCodec`, `BurrowsWheelerCodec`, `LzCodec`, `Lz77MatchFinder`, `LzwCodec`, `SnappyCodec`, `ShannonFanoCodec`, `BpeCodec`, `ZstandardCodec`, `BrotliCodec`, `AdaptiveHuffmanCodec`, `ArithmeticCodec`, `RangeCodec`, `AnsCodec`, `InterleavedAnsCodec`, `PrefixCodecSupport` |
 | Utilities | `ProgressiveHint`, `DcpConstants`, `DcpVersion` |
 | Examples | Runnable console examples for Huffman, run-length, move-to-front and canonical Huffman |
 
@@ -118,8 +118,7 @@ The remaining DCP surface is being ported in dependency order:
 
 1. Container/array/symbol primitives: arrays, symbol tables, tries, symbol codecs (Morse,
    Varicode, Smaz, VariableName), map/object serialization.
-2. Transform and statistical codecs: Tunstall, arithmetic, range, ANS/TANS, PPM, N-gram,
-   ACB, CABAC, DMC, CTW.
+2. Transform and statistical codecs: Tunstall, TANS, PPM, N-gram, ACB, CABAC, DMC, CTW.
 3. Specialized families: ALP, frame-of-reference, byte-stream split, FSST, Roaring bitmaps,
    DCB/DCZ, progressive/seekable transforms, integrity (CRC/SHA-256).
 4. Signal, video, audio, radio, graphics, lossy, succinct, entropy and learned-compression

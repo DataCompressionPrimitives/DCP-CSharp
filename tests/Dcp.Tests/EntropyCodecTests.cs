@@ -1,0 +1,140 @@
+using System;
+using System.IO;
+using System.Text;
+using Dcp.Bits;
+using Dcp.Codecs;
+using Dcp.Entropy;
+using Dcp.IO;
+using Xunit;
+
+namespace Dcp.Tests
+{
+    public sealed class EntropyCodecTests
+    {
+        [Fact]
+        public void AdaptiveFrequencyModelTracksAndRescales()
+        {
+            AdaptiveFrequencyModel model = new AdaptiveFrequencyModel();
+            Assert.Equal(256, model.Total);
+            Assert.Equal(1, model.Frequency(65));
+            Assert.Equal(65, model.Cumulative(65));
+            Assert.Equal(65, model.SymbolForValue(65));
+            model.Update(65);
+            Assert.Equal(257, model.Total);
+            Assert.Equal(2, model.Frequency(65));
+            Assert.Equal(67, model.Cumulative(66));
+            for (int index = 0; index < 40000; index++)
+            {
+                model.Update(index % 256);
+            }
+
+            Assert.True(model.Total < 32768);
+            Assert.Throws<ArgumentOutOfRangeException>(delegate { model.Frequency(-1); });
+            Assert.Throws<ArgumentOutOfRangeException>(delegate { model.SymbolForValue(-1); });
+            Assert.Throws<ArgumentOutOfRangeException>(delegate { model.SymbolForValue(model.Total); });
+        }
+
+        [Fact]
+        public void AnsFrequencyTableNormalizesAndComputesCumulative()
+        {
+            int[] counts = new int[256];
+            counts[65] = 3;
+            counts[66] = 1;
+            int[] frequencies = AnsFrequencyTable.Normalize(counts, 4);
+            Assert.Equal(4096, frequencies[65] + frequencies[66]);
+            Assert.True(frequencies[65] > frequencies[66]);
+            int[] cumulative = AnsFrequencyTable.Cumulative(frequencies);
+            Assert.Equal(0, cumulative[65]);
+            Assert.Equal(frequencies[65], cumulative[66]);
+
+            int[] single = new int[256];
+            single[7] = 10;
+            Assert.Equal(4096, AnsFrequencyTable.Normalize(single, 10)[7]);
+            Assert.Throws<ArgumentNullException>(delegate { AnsFrequencyTable.Normalize(null, 1); });
+            Assert.Throws<ArgumentException>(delegate { AnsFrequencyTable.Normalize(new int[10], 1); });
+            Assert.Throws<ArgumentException>(delegate { AnsFrequencyTable.Normalize(new int[256], 1); });
+            Assert.Throws<ArgumentOutOfRangeException>(delegate { AnsFrequencyTable.Normalize(single, 0); });
+            Assert.Throws<ArgumentNullException>(delegate { AnsFrequencyTable.Cumulative(null); });
+            Assert.Throws<ArgumentException>(delegate { AnsFrequencyTable.Cumulative(new int[10]); });
+        }
+
+        [Fact]
+        public void ArithmeticCodecRoundTripsAndRejectsBadHints()
+        {
+            ArithmeticCodec codec = new ArithmeticCodec();
+            byte[] data = Encoding.UTF8.GetBytes("arithmetic coding arithmetic coding arithmetic coding arithmetic coding");
+            byte[] encoded = codec.Encode(data);
+            Assert.Equal(data, codec.Decode(encoded, data.Length));
+            Assert.True(encoded.Length < data.Length);
+            Assert.Empty(codec.Encode(new byte[0]));
+            Assert.Empty(codec.Decode(new byte[0], 0L));
+            Assert.Throws<ArgumentException>(delegate { codec.EncodeTo(new ByteArrayBitOutputStream(), new ByteArrayBitInputStream(data), null); });
+            Assert.Throws<ArgumentException>(delegate { codec.Decode(encoded, null); });
+            Assert.Throws<ArgumentNullException>(delegate { codec.Encode(null); });
+            Assert.Throws<ArgumentNullException>(delegate { codec.Decode(null, 1L); });
+        }
+
+        [Fact]
+        public void RangeCodecRoundTripsAndRejectsBadHints()
+        {
+            RangeCodec codec = new RangeCodec();
+            byte[] data = new byte[1000];
+            for (int index = 0; index < data.Length; index++)
+            {
+                data[index] = (byte)((index * 13) % 19);
+            }
+
+            byte[] encoded = codec.Encode(data);
+            Assert.Equal(data, codec.Decode(encoded, data.Length));
+            Assert.Empty(codec.Encode(new byte[0]));
+            Assert.Empty(codec.Decode(new byte[0], 0L));
+            Assert.Throws<ArgumentException>(delegate { codec.EncodeTo(new ByteArrayBitOutputStream(), new ByteArrayBitInputStream(data), null); });
+            Assert.Throws<ArgumentException>(delegate { codec.Decode(encoded, null); });
+            Assert.Throws<ArgumentNullException>(delegate { codec.Encode(null); });
+            Assert.Throws<ArgumentNullException>(delegate { codec.Decode(null, 1L); });
+        }
+
+        [Fact]
+        public void AnsAndInterleavedAnsCodecsRoundTrip()
+        {
+            AnsCodec single = new AnsCodec();
+            Assert.True(single.IsBufferingCodec);
+            byte[] data = Encoding.UTF8.GetBytes("ans ans ans asymmetric numeral systems interleaved lanes");
+            byte[] singleEncoded = single.Encode(data);
+            Assert.Equal(data, single.Decode(singleEncoded, data.Length));
+            Assert.Empty(single.Encode(new byte[0]));
+            Assert.Empty(single.Decode(new byte[0], 0L));
+            Assert.Throws<InvalidDataException>(delegate { single.Decode(new byte[] { 0, 0 }, 1L); });
+
+            for (int lanes = 1; lanes <= 4; lanes++)
+            {
+                InterleavedAnsCodec codec = new InterleavedAnsCodec(lanes);
+                Assert.Equal(lanes, codec.Lanes);
+                byte[] encoded = codec.Encode(data);
+                Assert.Equal(data, codec.Decode(encoded, data.Length));
+                Assert.Empty(codec.Decode(codec.Encode(new byte[0]), 0L));
+            }
+
+            Assert.Throws<ArgumentOutOfRangeException>(delegate { new InterleavedAnsCodec(0); });
+            Assert.Throws<ArgumentOutOfRangeException>(delegate { new InterleavedAnsCodec(9); });
+            Assert.Throws<ArgumentException>(delegate { single.EncodeTo(new ByteArrayBitOutputStream(), new ByteArrayBitInputStream(data), null); });
+            Assert.Throws<ArgumentNullException>(delegate { single.Encode(null); });
+            Assert.Throws<ArgumentNullException>(delegate { single.Decode(null, 1L); });
+        }
+
+        [Fact]
+        public void AdaptiveHuffmanCodecRoundTripsShortData()
+        {
+            AdaptiveHuffmanCodec codec = new AdaptiveHuffmanCodec();
+            byte[] data = Encoding.UTF8.GetBytes("adaptive huffman adaptive huffman");
+            byte[] encoded = codec.Encode(data);
+            Assert.Equal(data, codec.Decode(encoded, data.Length));
+            Assert.Empty(codec.Encode(new byte[0]));
+            Assert.Empty(codec.Decode(new byte[0], 0L));
+            Assert.Throws<ArgumentException>(delegate { codec.EncodeTo(new ByteArrayBitOutputStream(), new ByteArrayBitInputStream(data), null); });
+            Assert.Throws<ArgumentException>(delegate { codec.Decode(encoded, null); });
+            Assert.Throws<ArgumentNullException>(delegate { codec.Encode(null); });
+            Assert.Throws<ArgumentNullException>(delegate { codec.Decode(null, 1L); });
+        }
+    }
+}
