@@ -48,7 +48,11 @@ the DCP reference surface and queued for the next porting phases.
 | Huffman | Done | `Dcp.Codecs.HuffmanCodec` |
 | Canonical Huffman | Done | `Dcp.Codecs.CanonicalHuffman`, `CanonicalHuffmanCodec` |
 | Prefix tree support | Done | `Dcp.Codecs.PrefixCodecSupport` |
-| BWT, LZ77, LZW, Snappy, Zstandard, Brotli, BPE | Planned | next codec phase |
+| BWT | Done | `Dcp.Codecs.BurrowsWheelerCodec` |
+| LZ77 | Done | `Dcp.Codecs.LzCodec`, `Lz77MatchFinder` |
+| LZW | Done | `Dcp.Codecs.LzwCodec` |
+| Snappy | Done | `Dcp.Codecs.SnappyCodec` |
+| Zstandard, Brotli, BPE | Planned | next codec phase |
 | Shannon-Fano, Tunstall, Arithmetic, Range, ANS/TANS | Planned | next codec phase |
 | PPM, N-gram, ACB, CABAC, DMC, CTW, Morse, Varicode, Smaz, VariableName | Planned | next codec phase |
 | ALP, FOR, ByteStreamSplit, FSST, RoaringBitmap, DCB/DCZ | Planned | later phase |
@@ -59,7 +63,8 @@ the DCP reference surface and queued for the next porting phases.
 
 | Item | Status |
 |---|---|
-| Huffman, RLE, MTF and canonical Huffman examples | Done (`examples/Dcp.Examples`) |
+| Huffman, RLE, MTF, canonical Huffman, BWT, LZ, LZW and Snappy round-trip tests | Done |
+| Runnable console examples for Huffman, RLE, MTF and canonical Huffman | Done (`examples/Dcp.Examples`) |
 | Fixture-backed examples matching other DCP implementations | Planned |
 | Public API reference / documentation site | Planned |
 | Organization website links and quickstart card | Planned |

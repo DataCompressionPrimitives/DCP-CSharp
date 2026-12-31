@@ -34,18 +34,22 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && matrix.dotnet == '8.0.x'
         run: dotnet pack src/Dcp/Dcp.csproj -c Release --no-build -o artifacts/packages
 
-  coverage:
-    name: Coverage gate
+  quality:
+    name: Format and coverage gate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore DCP.sln
+      - name: Check formatting
+        run: dotnet format DCP.sln --verify-no-changes --no-restore
       - name: Test with coverage
         run: dotnet test tests/Dcp.Tests/Dcp.Tests.csproj -c Release --collect:"XPlat Code Coverage" --results-directory TestResults
       - name: Check coverage floor
-        run: python3 scripts/check_coverage.py TestResults --line 85 --branch 78
+        run: python3 scripts/check_coverage.py TestResults --line 87 --branch 79
       - name: Upload coverage
         uses: actions/upload-artifact@v4
         with:

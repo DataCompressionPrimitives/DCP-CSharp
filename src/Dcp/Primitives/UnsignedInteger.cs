@@ -76,7 +76,7 @@ namespace Dcp.Primitives
             get { return sizeInBits; }
         }
 
-        private int sizeInBits;
+        private readonly int sizeInBits;
 
         /// <summary>Returns the value as big-endian bits.</summary>
         public Bit[] ToBits()

@@ -69,20 +69,71 @@ examples/Dcp.Examples/   runnable examples
 
 ```bash
 dotnet test tests/Dcp.Tests/Dcp.Tests.csproj -c Release --collect:"XPlat Code Coverage" --results-directory TestResults
-python scripts/check_coverage.py TestResults --line 85 --branch 78
+python scripts/check_coverage.py TestResults --line 87 --branch 79
 ```
 
 The coverage gate starts at the current measured floor and must be ratcheted upward as the surface
 grows. Tests should cover successful round trips, empty inputs, known bit vectors, all parameter
 boundaries, malformed input, truncation, invalid arguments and convenience wrappers.
 
-## CI and release
+## Quality tools
+
+The repository uses these checks in local development and CI:
+
+| Check | Tool / command |
+|---|---|
+| Compiler warnings as errors | `TreatWarningsAsErrors` in `Directory.Build.props` |
+| .NET code analyzers | `EnableNETAnalyzers=true`, `AnalysisMode=Default` |
+| Style enforcement in build | `EnforceCodeStyleInBuild=true` + `.editorconfig` |
+| Formatting | `dotnet format DCP.sln --verify-no-changes --no-restore` |
+| Unit tests | `dotnet test tests/Dcp.Tests/Dcp.Tests.csproj -c Release` |
+| Coverage collection | `coverlet.collector` via `--collect:"XPlat Code Coverage"` |
+| Coverage gate | `python3 scripts/check_coverage.py TestResults --line 87 --branch 79` |
+| Packaging | `dotnet pack src/Dcp/Dcp.csproj -c Release` |
+
+Run the full local gate from a clean checkout:
+
+```bash
+dotnet restore DCP.sln
+dotnet format DCP.sln --verify-no-changes --no-restore
+dotnet build DCP.sln -c Release --no-restore
+dotnet test tests/Dcp.Tests/Dcp.Tests.csproj -c Release --no-build
+dotnet run --project examples/Dcp.Examples/Dcp.Examples.csproj -c Release --no-build
+dotnet test tests/Dcp.Tests/Dcp.Tests.csproj -c Release --collect:"XPlat Code Coverage" --results-directory TestResults
+python3 scripts/check_coverage.py TestResults --line 87 --branch 79
+dotnet pack src/Dcp/Dcp.csproj -c Release --no-build -o artifacts/packages
+```
+
+On Windows, if the shell exports `Platform=x86`, clear it (`$env:Platform=$null`) or pass
+`-p:Platform="Any CPU"` to solution commands. CI runs on Ubuntu, Windows and macOS with .NET 8 and
+.NET 9 SDKs; the coverage and format gates run on Ubuntu with .NET 8.
+
+## Branching and release workflow
+
+Never develop directly on `main`.
+
+1. Start from `develop` (`git checkout develop; git pull --ff-only`). Create a short-lived feature
+   branch for a coherent primitive/codec batch; merge it into `develop` after local checks pass.
+2. On `develop`, keep the build, tests, examples, formatting and coverage gate green. Fix failures
+   by amending/re-squashing the feature work rather than layering fix commits.
+3. For a release, update version references in `src/Dcp/Dcp.csproj`, `DcpVersion.Version`,
+   `CHANGELOG.md`, `README.md` status and `IMPLEMENTATIONS.md`. Squash the release work into one
+   commit on top of the previous release commit, with the version in the commit message.
+4. Force-push `develop` with lease, wait for the full CI matrix and coverage gate to pass, then test
+   again on `develop` (build, tests, examples, pack and a consumer install smoke test).
+5. Push `main` to the verified `develop` commit, then create and push an annotated tag
+   `vX.Y.Z`. The release workflow builds, tests, packs, publishes `Dcp` to GitHub Packages with
+   `--skip-duplicate`, and attaches `.nupkg`/`.snupkg` and checksums to the GitHub Release.
+6. Verify the tag workflow, release assets, package install from the registry/release asset, and any
+   documentation site/Pages deployment before announcing the release.
+
+## CI and release automation
 
 - `.github/workflows/ci.yml` builds and tests on Ubuntu, Windows and macOS with current supported
-  .NET SDKs, runs the coverage gate, packs the library and uploads package artifacts.
+  .NET SDKs, checks formatting, runs the coverage gate, packs the library and uploads coverage
+  artifacts.
 - `.github/workflows/release.yml` runs for `v*.*.*` tags, rebuilds/tests/packs, publishes `Dcp` to
   GitHub Packages with `--skip-duplicate`, and attaches `.nupkg`/`.snupkg` and checksums to the
   GitHub Release.
-- Before tagging: update `Version` in `src/Dcp/Dcp.csproj`, `DcpVersion.Version`, `CHANGELOG.md`,
-  `README.md` status and `IMPLEMENTATIONS.md`; run the full gate on all CI OSes; then create and push
-  the annotated release tag.
+- Tags are immutable once published. If a release is wrong, bump the patch/minor version and ship
+  a new tag instead of moving an existing release tag.

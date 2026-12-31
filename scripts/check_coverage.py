@@ -10,8 +10,8 @@ import xml.etree.ElementTree as ET
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("results", nargs="?", default="TestResults")
-    parser.add_argument("--line", type=float, default=85.0)
-    parser.add_argument("--branch", type=float, default=78.0)
+    parser.add_argument("--line", type=float, default=87.0)
+    parser.add_argument("--branch", type=float, default=79.0)
     args = parser.parse_args()
 
     files = glob.glob(os.path.join(args.results, "**", "coverage.cobertura.xml"), recursive=True)
