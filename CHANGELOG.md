@@ -17,6 +17,7 @@ All notable changes to DCP-CSharp are documented in this file.
   Burrows-Wheeler, LZ77, LZW, Snappy, BPE, Zstandard raw/RLE, Brotli-style LZ77, adaptive Huffman, arithmetic, range, rANS/interleaved rANS and shared prefix-tree support.
 - Bit/entropy/Golomb/ZigZag helpers, `ProgressiveHint`, constants and version metadata.
 - Array, sparse/indexed array, trie, symbol table, map SerDe and transform-chain primitives.
+- Big integer/decimal/Decimal primitives, ObjectSerDe and Morse/Varicode/Smaz/VariableName codecs.
 - xUnit tests with coverage reporting, runnable examples, CI and release workflows.
 
 ### Known limitations

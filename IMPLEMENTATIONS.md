@@ -36,7 +36,7 @@ the DCP reference surface and queued for the next porting phases.
 | EscapeInteger | Done | `Dcp.Primitives.EscapeInteger` |
 | StartStopInteger | Done | `Dcp.Primitives.StartStopInteger` |
 | BoldiVignaInteger | Done | `Dcp.Primitives.BoldiVignaInteger` |
-| BigUnsignedInteger / BigInteger / BigDecimal / Decimal | Planned | next primitive phase |
+| BigUnsignedInteger / BigInteger / BigDecimal / Decimal | Done | `Dcp.Primitives` |
 
 ## Arrays, symbols, objects and transforms
 
@@ -47,7 +47,7 @@ the DCP reference surface and queued for the next porting phases.
 | MapSerDe | Done | `Dcp.Objects.MapSerDe` |
 | TextCodec | Done | `Dcp.Objects.TextCodec` |
 | BitStreamTransform, ChainedBitStreamCodec, TransformGraphCodec | Done | `Dcp.Transform` |
-| ObjectSerDe | Planned | next object phase |
+| ObjectSerDe | Done | `Dcp.Objects.ObjectSerDe` |
 
 ## Codecs
 
@@ -72,7 +72,8 @@ the DCP reference surface and queued for the next porting phases.
 | Range | Done | `Dcp.Codecs.RangeCodec` |
 | ANS / interleaved ANS | Done | `Dcp.Codecs.AnsCodec`, `InterleavedAnsCodec` |
 | Tunstall, TANS, PPM, N-gram, ACB, CABAC, DMC, CTW | Planned | next codec phase |
-| PPM, N-gram, ACB, CABAC, DMC, CTW, Morse, Varicode, Smaz, VariableName | Planned | next codec phase |
+| Morse, Varicode, Smaz, VariableName | Done | `Dcp.Codecs` |
+| PPM, N-gram, ACB, CABAC, DMC, CTW | Planned | next codec phase |
 | ALP, FOR, ByteStreamSplit, FSST, RoaringBitmap, DCB/DCZ | Planned | later phase |
 | CRC/SHA-256, transforms, seekable/progressive support | Planned | later phase |
 | Signal, video, audio, radio, graphics, lossy, succinct, entropy and learned codecs | Planned | later phases |
