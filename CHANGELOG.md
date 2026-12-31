@@ -13,8 +13,8 @@ All notable changes to DCP-CSharp are documented in this file.
   `Base128Varint`, unary, Elias Gamma/Delta/Omega, Golomb, Gamma-Golomb, Rice, Exponential-Golomb,
   Fibonacci, Even-Rodeh, Levenstein, Comma, Taboo, Escape, Start-Stop, Adaptive Rice and
   Boldi-Vigna codes.
-- Foundational codecs: run-length, move-to-front, delta, Huffman, canonical Huffman, Burrows-Wheeler,
-  LZ77, LZW, Snappy and shared prefix-tree support.
+- Foundational codecs: run-length, move-to-front, delta, Huffman, canonical Huffman, Shannon-Fano,
+  Burrows-Wheeler, LZ77, LZW, Snappy, BPE, Zstandard raw/RLE, Brotli-style LZ77 and shared prefix-tree support.
 - Bit/entropy/Golomb/ZigZag helpers, `ProgressiveHint`, constants and version metadata.
 - xUnit tests with coverage reporting, runnable examples, CI and release workflows.
 

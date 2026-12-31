@@ -52,8 +52,11 @@ the DCP reference surface and queued for the next porting phases.
 | LZ77 | Done | `Dcp.Codecs.LzCodec`, `Lz77MatchFinder` |
 | LZW | Done | `Dcp.Codecs.LzwCodec` |
 | Snappy | Done | `Dcp.Codecs.SnappyCodec` |
-| Zstandard, Brotli, BPE | Planned | next codec phase |
-| Shannon-Fano, Tunstall, Arithmetic, Range, ANS/TANS | Planned | next codec phase |
+| Zstandard (raw/RLE subset) | Done | `Dcp.Codecs.ZstandardCodec` |
+| Brotli-style LZ77 | Done | `Dcp.Codecs.BrotliCodec` |
+| BPE | Done | `Dcp.Codecs.BpeCodec` |
+| Shannon-Fano | Done | `Dcp.Codecs.ShannonFanoCodec` |
+| Tunstall, arithmetic, range, ANS/TANS, PPM, N-gram, ACB, CABAC, DMC, CTW | Planned | next codec phase |
 | PPM, N-gram, ACB, CABAC, DMC, CTW, Morse, Varicode, Smaz, VariableName | Planned | next codec phase |
 | ALP, FOR, ByteStreamSplit, FSST, RoaringBitmap, DCB/DCZ | Planned | later phase |
 | CRC/SHA-256, transforms, seekable/progressive support | Planned | later phase |
